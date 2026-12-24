@@ -64,8 +64,8 @@ def circuit_breaker_activated(
     if passthrough_data:
         if not ratelimiter.backend.is_limited(
             PASSTHROUGH_RATELIMIT_KEY(key),
-            limit=passthrough_data["limit"],
-            window=passthrough_data["window"],
+            limit=passthrough_data["window"],
+            window=passthrough_data["limit"],
         ):
             metrics.incr(f"circuit_breaker.{key}.bypassed")
             return False  # not blocked
