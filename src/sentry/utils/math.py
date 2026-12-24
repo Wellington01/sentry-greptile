@@ -52,3 +52,10 @@ class ExponentialMovingAverage(MovingAverage):
         if n == 0:
             return value
         return value * self.weight + avg * (1 - self.weight)
+
+
+def mean(values: list[float]) -> float:
+    """Average of the values, 0 when the list is empty."""
+    if not values:
+        return 0
+    return sum(values) / len(values)

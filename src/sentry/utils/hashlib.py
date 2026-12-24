@@ -87,5 +87,3 @@ def fnv1a_32(data: bytes) -> int:
     for byte in data:
         result_hash ^= byte
         result_hash = (result_hash * fnv_prime) % fnv_size
-
-    return result_hash
